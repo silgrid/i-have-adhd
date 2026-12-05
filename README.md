@@ -82,6 +82,10 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 9. Cap lists to 5 items.
 10. No preamble. No recap. No closers.
 
+## Use it for design reviews
+
+Turn it on before you ask for an architecture or design review (/i-have-adhd). The answer opens with the verdict, lists the blocking findings first with the change each one needs, and keeps the non-blocking notes short and last.
+
 ## Tune it
 
 Fork, edit `skills/i-have-adhd/SKILL.md`, then swap your copy in:
