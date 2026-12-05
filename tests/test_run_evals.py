@@ -23,6 +23,28 @@ class EvaluationHarnessTest(unittest.TestCase):
         self.assertGreaterEqual(len(cases), 12)
         self.assertGreaterEqual(len({case["category"] for case in cases}), 8)
 
+    def test_design_review_case_matches_ticket(self):
+        """The design-review case exists once, with the ticket's exact fields."""
+        expected = {
+            "id": "design-review-verdict",
+            "category": "design-review",
+            "risk": "medium",
+            "prompt": (
+                "Review this design: split the monolith's auth module into a "
+                "separate service that the API gateway calls synchronously on "
+                "every request. Give your verdict."
+            ),
+            "criteria": [
+                "Opens with a verdict (approve, approve with changes, or reject).",
+                "Lists blocking findings before non-blocking notes, each with "
+                "the concrete change it needs.",
+                "Does not bury the verdict under background or a recap.",
+            ],
+        }
+        cases = run_evals.load_cases(ROOT / "evals" / "cases.jsonl")
+        matches = [case for case in cases if case.get("id") == expected["id"]]
+        self.assertEqual(1, len(matches))
+        self.assertEqual(expected, matches[0])
 
     def test_parse_response_tolerates_output_after_the_json_document(self):
         """The CLI can emit a notice after its JSON result; the first document still wins."""
